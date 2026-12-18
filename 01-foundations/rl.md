@@ -6,12 +6,13 @@ Papers for this topic are listed on this page. They are not copied into the repo
 
 ## Preference and Policy Optimization
 
-DPO learns offline from a fixed set of preference pairs. GRPO samples new responses during training and scores them online.
+DPO learns offline from a fixed set of preference pairs. GRPO samples new responses during training and scores them online. DeepSeek-R1 is GRPO applied to reasoning with rule-checked rewards.
 
 | Work | Date | Venue | What it does | Links |
 | --- | --- | --- | --- | --- |
 | [DPO](https://arxiv.org/abs/2305.18290) | 2023.05 | Rafailov et al., NeurIPS 2023 | Offline. Rewrites the RLHF objective so the optimal policy has a closed form, then trains on chosen and rejected responses with a classification loss. No separate reward model and no sampling during training. | [Code](https://github.com/eric-mitchell/direct-preference-optimization) |
 | [GRPO](https://arxiv.org/abs/2402.03300) | 2024.02 | Shao et al., arXiv 2024 | Online. Introduced in DeepSeekMath. Samples a group of responses for each prompt and uses each reward relative to the group as the advantage, so PPO's critic is not needed and memory drops. | [Code](https://github.com/deepseek-ai/DeepSeek-Math) |
+| [DeepSeek-R1](https://arxiv.org/abs/2501.12948) | 2025.01 | DeepSeek-AI, arXiv 2025 | GRPO applied to reasoning. A base model is trained with RL alone, with rewards checked by rule, such as whether a math answer is correct or code passes its tests, and no human-written reasoning traces. Self-reflection, verification, and changing strategy emerge during training. The final R1 adds a small cold-start SFT set and rejection-sampling SFT around the RL stages to make outputs readable, and its reasoning is distilled into smaller models. | [Code](https://github.com/deepseek-ai/DeepSeek-R1) |
 
 ## On-Policy Distillation
 
