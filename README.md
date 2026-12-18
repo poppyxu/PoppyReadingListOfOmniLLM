@@ -93,6 +93,10 @@ The model keeps receiving audio and video while it speaks.
 
 | Model | Venue | What it does | Links |
 | --- | --- | --- | --- |
+| [Sage-Interaction](https://arxiv.org/abs/2612.02084) | Xu et al., arXiv 2026 | 9B full-duplex audio-visual model built on MiniCPM-o 4.5. Every second it chooses to listen, speak, or delegate a longer task to a backend, and reports the result later in the conversation. | [Project](https://internlm.github.io/Sage-Interaction/) · [Code](https://github.com/internlm/Sage-Interaction) |
+| [MOSS-Live](https://openmoss.ai/blog/en/moss-live/) | OpenMOSS, 2026 | Full-duplex dialogue with camera and screen-sharing input. A foreground model listens and speaks, and a background model handles reasoning and tools while the conversation continues. No technical report found. | [Code](https://github.com/OpenMOSS/MOSS-Live) · [API](https://platform.moss.cn/en/docs/models/moss-live-1.1) |
+| [Higgs Realtime Duplex](https://www.boson.ai/blog/higgs-realtime-duplex) | Boson AI, 2026 | 45B MoE front model that listens, watches, talks, and renders its own face in 160 ms chunks. It thinks, calls tools, and delegates to a larger model without pausing. Research preview; no technical report found. | [Page](https://www.boson.ai/higgs-realtime-duplex) |
+| [Jarvis](https://arxiv.org/abs/2610.23804) | Wang et al., arXiv 2026 | Coordination harness between a full-duplex front model and background workers. Jarvis-Omni builds on Venus-Omni and rechecks visual evidence before and during playback, since the scene can change while nobody speaks. | [Project](https://amphionteam.github.io/Jarvis-Demo/) · [Code](https://github.com/AmphionTeam/Jarvis) |
 | [Realtime-Venus](https://arxiv.org/abs/2609.13814) | Venus Team, arXiv 2026 | Full-duplex system with two models. Realtime-Venus-Omni does audio-visual dialogue. A background harness can reason and use tools while the conversation continues. | |
 | [Gander](https://arxiv.org/abs/2609.08977) | Hunyuan Speech Team, arXiv 2026 | Full-duplex audio-visual dialogue. A cerebellum speaks in real time, and a brain handles reasoning and tools while the conversation continues. | [Project](https://Omni-Interaction-Gander.github.io/Omni-Interaction-Agent) · [Code](https://github.com/Omni-Interaction-Gander/Omni-Interaction-Agent) |
 | [DuplexOmni](https://arxiv.org/abs/2606.09186) | Huang et al., arXiv 2026 | Streaming audio and video in, text and speech out. An interaction layer speaks in real time, and a thinking layer handles reasoning and tools in parallel. | [Code](https://github.com/MuyeHuang/DuplexOmni) |
@@ -173,6 +177,7 @@ Spoken models that can listen and speak at the same time.
 | [Moshi](https://arxiv.org/abs/2410.00037) | Défossez et al., arXiv 2024 | Full-duplex speech-to-speech dialogue. The model and the user are two parallel audio streams, so overlap and interruption are part of the model. | [Code](https://github.com/kyutai-labs/moshi) |
 | [Sesame CSM](https://github.com/SesameAILabs/csm) | Sesame, 2025 | Conversational speech generation from text and prior audio. The open weights generate speech. They do not themselves run a speech-to-speech duplex dialogue. | [Code](https://github.com/SesameAILabs/csm) |
 | [Realtime-Venus-Audio](https://arxiv.org/abs/2609.13814) | Venus Team, arXiv 2026 | Spoken full-duplex model in the Realtime-Venus system. It handles interruption, backchannels, other-directed speech, and background speech. | |
+| [Jarvis-Audio](https://arxiv.org/abs/2610.23804) | Wang et al., arXiv 2026 | Audio instance of the Jarvis harness. It runs unchanged on three full-duplex speech models and checks each new utterance against background tasks that the user may refine or cancel. | [Code](https://github.com/AmphionTeam/Jarvis) |
 
 ## Omni Evaluation
 
