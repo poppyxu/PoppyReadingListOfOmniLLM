@@ -1,0 +1,40 @@
+# DeepSeek
+
+Architecture from DeepSeek: predicting more than the next token during training, and storing static patterns beside computation.
+
+Papers for this topic are listed on this page. They are not copied into the repository README. The note after the table is the line around multi-token prediction: why a decoder would predict more than one token, and how the draft is built.
+
+| Work | Date | Venue | What it does | Links |
+| --- | --- | --- | --- | --- |
+| [Multi-Token Prediction](https://arxiv.org/abs/2412.19437) | 2024.12 | DeepSeek-AI, arXiv 2024 | Training objective in the DeepSeek-V3 report. At each position the model predicts extra future tokens, one depth at a time, and each depth keeps the causal chain. Depth k concatenates the previous depth's hidden state with the embedding of the token k steps ahead, then runs its own Transformer block. The embedding and the output head are shared with the main model, and the extra losses are averaged into the training loss. DeepSeek-V3 uses depth 1, so each position predicts one token beyond the next. The module can be dropped at inference and the main model still runs. On a 15.7B MoE trained for 1.33T tokens, HumanEval goes from 20.7 to 26.8 and GSM8K from 25.4 to 31.4. On a 228.7B MoE trained for 540B tokens, HumanEval goes from 44.5 to 53.7 and GSM8K from 72.3 to 74.0. Kept for speculative decoding, the second token is accepted on 85–90% of steps, and decoding reaches 1.8 times the tokens per second. Announced December 26, 2024. | [Code](https://github.com/deepseek-ai/DeepSeek-V3) · [Post](https://www.deepseek.com/en/news/deepseek-v3/) |
+| [Engram](https://arxiv.org/abs/2601.07372) | 2026.01 | Cheng et al., ACL 2026 | Conditional memory beside mixture-of-experts. Suffix n-grams hash into a large embedding table and return a static vector in constant time. A context gate fuses that vector into the hidden state. A U-shaped scaling law splits a fixed parameter budget between MoE experts and this memory. Engram-27B, matched in parameters and FLOPs to an MoE baseline, gains on knowledge (MMLU +3.4, CMMLU +4.0), reasoning (BBH +5.0, ARC-Challenge +3.7), and code and math (HumanEval +3.0, MATH +2.4). Early layers hand local patterns to the lookup, which leaves more depth for reasoning, and long-context retrieval rises (Multi-Query NIAH 84.2 to 97.0). Deterministic addresses let the table be prefetched from host memory. Submitted January 12, 2026. The ACL version names the module Deep Sparse Embedding. | [Code](https://github.com/deepseek-ai/Engram) · [ACL](https://aclanthology.org/2026.acl-long.226/) |
+
+## Multi-Token Prediction
+
+A decoder writes one token per step. Each step loads the KV cache and runs the full stack, and the arithmetic intensity is low, so the step waits on memory. Predicting several future tokens changes both sides of that loop. In training, each position supplies more than one label, so a sequence is used more densely. At inference, a small draft proposes several tokens and the large model checks them in one forward pass. That pass reads the weights once for several tokens, the way prefill does. A fast draft plus one verification pass can finish more tokens than one full decode step.
+
+### Speculative decoding
+
+[Speculative decoding](https://arxiv.org/abs/2211.17192) (Leviathan et al., ICML 2023) and [speculative sampling](https://arxiv.org/abs/2302.01318) (Chen et al., 2023) put the check in a serving stack. A draft model samples N tokens. The target model scores those tokens in one forward pass. Under sampling, a drafted token is kept when a draw falls under the ratio of the target probability to the draft probability, and a rejected position is resampled from the residual between the two distributions. Under greedy decoding, the drafted token is kept when it matches the target's token at that position. Tokens are committed up to the first rejection, and generation continues from there.
+
+When the draft is often rejected, the server has paid for the draft steps and still runs the target, so the step can get slower. The draft and the target need close next-token distributions, which is why the draft is usually trained for that target. The server loads and schedules two models. [EAGLE](https://arxiv.org/abs/2401.15077) (Li et al., ICML 2024) is a common form of this stack: a small autoregressive head trained on the target's features and served beside the target. The speedup sits entirely at inference. The target is still trained with next-token prediction.
+
+### Meta
+
+[Multi-token prediction](https://arxiv.org/abs/2404.19737) (Gloeckle et al., ICML 2024) is the pretraining paper that gives the objective its name. A shared trunk produces one hidden state. Independent heads, each a Transformer layer, read that state in parallel and predict the next n tokens through a shared output matrix. Training has n labels at each position, and the draft lives in the same model as the main head. The extra heads can be dropped for ordinary decoding. They can also draft for self-speculative decoding, with the main head verifying the suggestions. On a 7B model trained to predict 4 tokens, greedy self-speculation accepts 2.5 of 3 suggestions on code and decodes about 3 times faster. On text the speedup is about 2.7 times.
+
+### DeepSeek
+
+DeepSeek-V3 runs the extra predictions in order, and each depth keeps the causal chain. Depth k concatenates the hidden state from depth k−1 with the embedding of the token k steps ahead, then runs its own Transformer block. The embedding and the output head are shared with the main model, and the extra losses are averaged into the training loss. The published model uses depth 1, so each position predicts one token past the next. The module can be removed and the main model still runs. Kept as a draft, the second token is accepted on 85–90% of steps, and decoding reaches 1.8 times the tokens per second. The measured gains on the training objective are in the table above.
+
+Training feeds each depth the embedding of the true future token. The published model has one module. At inference that module is used to help predict two tokens ahead, so a later step can see a sampled token where training saw the ground-truth token. [GLM-5](https://arxiv.org/abs/2602.15763) writes that this gap lowers acceptance of the second token. The number of modules is fixed when the model is trained, so the number of extra tokens in one step is fixed with it.
+
+Later models keep the sequential module and change how many draft steps they can take:
+
+- [MiMo-V2-Flash](https://arxiv.org/abs/2601.02780) (Xiaomi, 2026) trains one MTP block during pretraining, then copies it and trains the copies jointly. Each block is 0.33B, with a dense feed-forward and sliding-window attention. Three blocks reach an acceptance length of up to 3.6 tokens and a decoding speedup of up to 2.6 times. Acceptance is longer on low-entropy work such as WebDev and shorter on higher-entropy work such as MMLU-Pro.
+- [Step 3.5 Flash](https://arxiv.org/abs/2602.10604) (StepFun, 2026) trains one MTP module in the main run. Two further modules are copied from it and fine-tuned with it in a short final stage. The three modules use sliding-window attention and dense feed-forwards, about 0.81B parameters together.
+- [GLM-5](https://arxiv.org/abs/2602.15763) (2026) shares the parameters of three MTP layers during training. The draft's memory stays near one layer, and on their prompt set the acceptance length is longer than DeepSeek-V3.2 at the same number of speculative steps.
+
+### Qwen3.5
+
+Qwen3.5 ships one MTP layer. The layer fuses the backbone state with the embedding of the latest token, runs one attention block, and reads out through the shared output head. Serving stacks apply that same layer in a loop, and the draft length is a runtime setting, so the number of speculated tokens can change from request to request. MiMo's acceptance curve is the reason that setting matters: predictable spans keep a longer draft, and uncertain spans keep a shorter one.

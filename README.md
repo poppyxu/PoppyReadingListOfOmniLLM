@@ -1,6 +1,6 @@
 # Omni Intelligence
 
-A curated list of papers on omni-modal intelligence: foundations, modeling and training, evaluation, and real-world agents.
+A curated list of papers on omni-modal intelligence: foundations, modeling and training, evaluation, real-world agents, and recursive self-improvement.
 
 Papers are listed in tables. The name links to the paper.
 
@@ -8,6 +8,7 @@ Papers are listed in tables. The name links to the paper.
 
 - [Foundations](#foundations)
   - [LLM and Reasoning](#llm-and-reasoning)
+  - [DeepSeek](01-foundations/deepseek.md)
   - [Persona](01-foundations/persona.md)
   - [Vision-Language Models](#vision-language-models)
   - [Audio Foundations](#audio-foundations)
@@ -33,14 +34,19 @@ Papers are listed in tables. The name links to the paper.
 - [Real-world Omni Agents](#real-world-omni-agents)
   - [Voice Agents](#voice-agents)
   - [Audio-Visual Agents](#audio-visual-agents)
+- [RSI](05-rsi/README.md)
 
 ## Foundations
 
-Language, persona, vision-language, audio, OCR, world-model, and embodied foundations that omni models build on.
+Language, DeepSeek, persona, vision-language, audio, OCR, world-model, and embodied foundations that omni models build on.
 
 ### LLM and Reasoning
 
 Language modeling, instruction following, long context, and multi-step reasoning used as the backbone for later omni systems.
+
+### DeepSeek
+
+How DeepSeek trains and stores a language model. Multi-token prediction adds future tokens to the loss. Engram looks up local n-gram patterns in constant time.
 
 ### Persona
 
@@ -275,3 +281,9 @@ These products use video, a camera, or a shared screen in the interview or the c
 | [Listen Labs](https://listenlabs.com/) | User research | Interviews that watch the shared screen and ask about what the person actually clicked or opened. Sessions also keep video and audio. | Series B in Jan 2026, $69M. About $100M raised. More than one million interviews. Customers include Microsoft, Perplexity, and Robinhood. |
 | [Trooly](https://www.trooly.ai/) | User research | 45-minute interviews. The next question follows what the person said. Sessions keep full video, and the agent reads tone and expression. | Seed round in July 2026, nearly $20M. Public beta in North America. |
 | [Tavus](https://www.tavus.io/) | Sales, care, learning | Face-to-face agents for sales, intake, learning, and recruiting. During the call it reads expression, gaze, and tone. | Deployed as managed agents and as an API. |
+
+## RSI
+
+A system uses its own data, training schedule, and evaluation to improve the next run.
+
+The data-loop papers are on the [RSI](05-rsi/README.md) page.
