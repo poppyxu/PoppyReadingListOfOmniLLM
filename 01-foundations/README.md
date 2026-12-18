@@ -1,8 +1,8 @@
 # Foundations
 
-Language, DeepSeek, persona, vision-language, audio, OCR, world-model, and embodied foundations.
+Language, DeepSeek, persona, vision-language, audio, OCR, world-model, embodied, and RL foundations.
 
-Papers are listed in the [repository README](../README.md#foundations), except [DeepSeek](deepseek.md), [Persona](persona.md), [OCR](ocr.md), [World Model](world-model.md), and [Embody](embody.md), which stay on their own pages.
+Papers are listed in the [repository README](../README.md#foundations), except [DeepSeek](deepseek.md), [Persona](persona.md), [OCR](ocr.md), [World Model](world-model.md), [Embody](embody.md), and [RL](rl.md), which stay on their own pages.
 
 ## Topics
 
@@ -25,3 +25,7 @@ Papers are listed in the [repository README](../README.md#foundations), except [
   - [Qwen Robot](embody.md#qwen-robot)
   - [WAM](embody.md#wam)
   - [Cosmos Series](embody.md#cosmos-series)
+- [RL](rl.md)
+  - [Preference and Policy Optimization](rl.md#preference-and-policy-optimization)
+  - [Training Frameworks](rl.md#training-frameworks)
+  - [Agentic RL](rl.md#agentic-rl)

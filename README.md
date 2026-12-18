@@ -15,6 +15,7 @@ Papers are listed in tables. The name links to the paper.
   - [OCR](01-foundations/ocr.md)
   - [World Model](01-foundations/world-model.md)
   - [Embody](01-foundations/embody.md)
+  - [RL](01-foundations/rl.md)
 - [Omni Modeling and Training](#omni-modeling-and-training)
   - [Duplex Omni Models](#duplex-omni-models)
     - [Full-duplex Audio-Visual Models](#full-duplex-audio-visual-models)
@@ -38,7 +39,7 @@ Papers are listed in tables. The name links to the paper.
 
 ## Foundations
 
-Language, DeepSeek, persona, vision-language, audio, OCR, world-model, and embodied foundations that omni models build on.
+Language, DeepSeek, persona, vision-language, audio, OCR, world-model, embodied, and RL foundations that omni models build on.
 
 ### LLM and Reasoning
 
@@ -71,6 +72,10 @@ An internal model of how the world changes, used for prediction and planning.
 ### Embody
 
 Models that connect seeing and language to physical action.
+
+### RL
+
+Reinforcement learning after pretraining: preference and policy optimization, training frameworks, and agentic RL.
 
 ## Omni Modeling and Training
 
