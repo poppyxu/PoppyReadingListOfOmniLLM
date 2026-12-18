@@ -75,7 +75,9 @@ Models that connect seeing and language to physical action.
 
 ### RL
 
-Reinforcement learning after pretraining: preference and policy optimization, training frameworks, and agentic RL.
+Reinforcement learning after pretraining: preference and policy optimization, on-policy distillation, training frameworks, and agentic RL.
+
+DPO 是离线的偏好学习,GRPO 是在线的结果奖励,OPD 把在线采样和每个 token 的教师信号结合起来,MOPD 等于 OPD 加多教师再加 GRPO。
 
 ## Omni Modeling and Training
 

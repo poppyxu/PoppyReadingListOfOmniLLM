@@ -27,5 +27,6 @@ Papers are listed in the [repository README](../README.md#foundations), except [
   - [Cosmos Series](embody.md#cosmos-series)
 - [RL](rl.md)
   - [Preference and Policy Optimization](rl.md#preference-and-policy-optimization)
+  - [On-Policy Distillation](rl.md#on-policy-distillation)
   - [Training Frameworks](rl.md#training-frameworks)
   - [Agentic RL](rl.md#agentic-rl)
